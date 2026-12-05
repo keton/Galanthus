@@ -50,7 +50,7 @@ public class SdfToc : IDisposable
         }
 
         // test which versions
-        if (header.Version > 0x2A)
+        if (header.Version > 0x2B)
         {
             return null;
         }
@@ -453,7 +453,7 @@ public class SdfToc : IDisposable
 
                             if (!dataSlice.IsOodle)
                             {
-                                switch (GameManager.CompressionMethod)
+                                switch (GameManager.SliceCompressionMethod)
                                 {
                                     case CompressionMethod.ZLib:
                                         ZLib.Decompress(tempBuffer, ref outBuffer);
@@ -636,7 +636,7 @@ public class SdfToc : IDisposable
                 DecompressedSize = decompressedSize,
                 CompressedSize = compressedSize,
                 IsCompressed = isCompressed,
-                IsOodle = inVersion >= 0x29 || (sizesAndFlags >> 7 & 1) != 0,
+                IsOodle = (sizesAndFlags >> 7 & 1) != 0,
                 IsEncrypted = isEncrypted,
                 Offset = offset,
                 Index = index,

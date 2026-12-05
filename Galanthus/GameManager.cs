@@ -8,6 +8,7 @@ namespace Galanthus;
 public static class GameManager
 {
     public static CompressionMethod CompressionMethod { get; set; }
+    public static CompressionMethod SliceCompressionMethod { get; set; }
     public static Platform Platform { get; set; }
     public static string? CodeName { get; private set; }
     public static string? GameDirectory { get; private set; }
@@ -73,11 +74,20 @@ public static class GameManager
                 case "helix":
                     CompressionMethod = CompressionMethod.ZLib;
                     break;
+                case "steambot":
+                    CompressionMethod = CompressionMethod.ZLib;
+                    SliceCompressionMethod = CompressionMethod.ZStd;
+                    break;
                 default:
                     Console.WriteLine("Couldn't detect compression method, defaulting to zlib!");
                     CompressionMethod = CompressionMethod.ZLib;
                     break;
             }
+        }
+
+        if (SliceCompressionMethod == CompressionMethod.None)
+        {
+            SliceCompressionMethod = CompressionMethod;
         }
 
         DataDirectory = Path.Combine(inDirectory, CodeName, "sdf", Platform.ToString().ToLower(), "data");
