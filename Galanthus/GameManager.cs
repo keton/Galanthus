@@ -175,4 +175,21 @@ public static class GameManager
         }
         return s_toc.Assets;
     }
+
+    public static unsafe bool ExtractAsset(string inName, string inPath)
+    {
+        Block<byte>? data = GetAssetData(inName);
+        if (data is null)
+        {
+            return false;
+        }
+
+        using (data)
+        {
+            using FileStream stream = File.Create(inPath);
+            stream.Write(new ReadOnlySpan<byte>(data.Ptr, data.Size));
+        }
+
+        return true;
+    }
 }
