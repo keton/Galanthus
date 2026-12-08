@@ -168,6 +168,7 @@ internal static class Program
                     Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                     if (!GameManager.ExtractAsset(name, path))
                     {
+                        Console.WriteLine($"Failed {name}: no data available");
                         failed++;
                         continue;
                     }

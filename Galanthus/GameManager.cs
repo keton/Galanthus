@@ -186,6 +186,12 @@ public static class GameManager
 
         using (data)
         {
+            if (data.Size == 0)
+            {
+                // no content to write, but the asset exists; print it so these are not silent
+                Console.WriteLine($"Empty asset {inName} (declared 0 bytes)");
+            }
+
             using FileStream stream = File.Create(inPath);
             stream.Write(new ReadOnlySpan<byte>(data.Ptr, data.Size));
         }

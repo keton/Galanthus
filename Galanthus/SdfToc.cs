@@ -356,14 +356,22 @@ public class SdfToc : IDisposable
             ddsHeaderSize = m_ddsHeaders[inAsset.DdsIndex].Size;
         }
 
+        bool allSlicesPresent = true;
         foreach (DataSlice dataSlice in inAsset.DataSlices)
         {
             if (!TryGetDataFile(dataSlice, out string? _))
             {
+                allSlicesPresent = false;
                 continue;
             }
 
             outBufferSize += (int)dataSlice.DecompressedSize;
+        }
+
+        // an asset whose slices are all present but declare 0 bytes is an empty asset, not a missing one
+        if (outBufferSize == 0 && ddsHeaderSize == 0 && allSlicesPresent)
+        {
+            return new Block<byte>(0);
         }
 
         // probably a localised file that isn't installed so just return null before we do anything
